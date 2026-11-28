@@ -1026,6 +1026,23 @@ body::after{background:repeating-linear-gradient(0deg,rgba(11,59,36,.035) 0 1px,
   .hello .aur{filter:blur(14px)}
   #app:not(.locked) nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(247,253,249,.96)}
 }
+/* video theater (enlarged inside the site) */
+.theater{position:fixed;inset:0;z-index:95;background:rgba(3,10,6,.94);display:grid;place-items:center;padding:56px 12px 12px}
+.theater video{width:min(100%,1400px);max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);background:#000;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.th-close{position:absolute;top:12px;inset-inline-end:12px;font:700 15px var(--display);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;cursor:pointer}
+.th-close:hover{background:rgba(255,255,255,.22)}
+.th-open{position:absolute;top:10px;inset-inline-start:10px;z-index:3;font:700 12.5px var(--display);color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;cursor:pointer;backdrop-filter:blur(4px)}
+.th-open:hover{background:rgba(0,0,0,.75)}
+/* behind the scenes */
+.bts{margin-top:16px}
+.bts h3{font-family:var(--display);font-size:16px;margin:0 0 10px;color:var(--neon)}
+.bts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bts-item{position:relative;aspect-ratio:16/10;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#0A0614;cursor:pointer}
+.bts-item:hover{border-color:var(--neon)}
+.bts-item img,.bts-item video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.bts-item .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;text-shadow:0 0 6px #000}
+.bts-empty{display:grid;gap:4px;justify-items:center;text-align:center;padding:16px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13.5px}
+.bts-empty .px{font-size:8px;color:var(--neon)}
 /* the video player stays dark */
 .vbox{background:#0B1A12}
 </style>
@@ -1221,7 +1238,7 @@ body::after{background:repeating-linear-gradient(0deg,rgba(11,59,36,.035) 0 1px,
           <span class="ch-year">08/2021 – 08/2026</span>
           <span class="ch-sub" data-en="University years">سنوات الجامعة</span>
           <h3 data-en="Small circuits, big lessons">دوائر صغيرة، دروس كبيرة</h3>
-          <p data-en="Through my courses I built simple circuit and microcontroller projects, and learned how software talks to the physical world.">خلال المواد سويت مشاريع بسيطة في الدوائر والمتحكمات الدقيقة، وتعلمت كيف البرمجة تتعامل مع العالم الحقيقي.</p>
+          <p data-en="Through my university years I built small circuit and microcontroller projects, and every one was a lesson: watching a line of code turn into a light that switches on, or a motor that moves on real hardware.">خلال سنوات الجامعة بنيت مشاريع صغيرة بالدوائر والمتحكمات الدقيقة، وكل مشروع كان درس جديد: أشوف سطر كود يتحول لضوء يشتغل، أو محرك يتحرك على عتاد حقيقي.</p>
         </li>
         <li class="ch" data-step="3">
           <span class="ch-year">04/2026</span>
@@ -1230,7 +1247,7 @@ body::after{background:repeating-linear-gradient(0deg,rgba(11,59,36,.035) 0 1px,
         </li>
         <li class="ch" data-step="2">
           <span class="ch-year">2025 – 2026</span>
-          <h3 data-en="AquaVenture: 1st place">AquaVenture: المركز الأول</h3>
+          <h3 data-en="AquaVenture">AquaVenture</h3>
           <p data-en="On the hardware team of our graduation project, I worked on the submarine's exterior, assembled the hardware and soldered its electronics. We won 1st place among 67 projects and made the newspaper.">في فريق الهاردوير لمشروع التخرج اشتغلت على الشكل الخارجي للغواصة وتجميع العتاد ولحام المكونات. فزنا بالمركز الأول من بين 67 مشروع وطلعنا في الجريدة.</p>
         </li>
         <li class="ch" data-step="4">
@@ -1540,22 +1557,22 @@ addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
 /* Tuwaiq quest board. media: add {type:"img"|"video", src:"assets/..."} per quest */
 const QUEST = [
-  { ico:"🐧", media:[{type:"video", src:"assets/ar-penguin.mp4"}], objectives:[
+  { bts:[], ico:"🐧", media:[{type:"video", src:"assets/ar-penguin.mp4"}], objectives:[
       ["بطريق ثلاثي الأبعاد يطلع فوق بطاقة الصورة (Image Target)","A 3D penguin appears on top of an image target card"],
       ["زر START يظهر في مشهد الواقع المعزز عشان تبدأ اللعبة","A START button appears in the AR scene to begin the game"],
       ["جمع الأسماك بالترتيب، كل سمكة تظهر على بطاقة","Collect the fish in sequence, each one appears on its own card"],
       ["بطاقة ندفة الثلج تشغّل تأثير تساقط الثلج","A snowflake card triggers a falling-snow effect"],
       ["مبنية في Unity مع Vuforia والتجربة على الكاميرا مباشرة","Built in Unity with Vuforia and tested live on camera"]] },
-  { ico:"🏎️", media:[{type:"video", src:"assets/ar-racing.mp4"}], objectives:[
+  { bts:[], ico:"🏎️", media:[{type:"video", src:"assets/ar-racing.mp4"}], objectives:[
       ["سباق بين سيارتين على مضمار معزز فوق الواقع","A race between two cars on an augmented track"],
       ["أزرار توجيه ودواسات بنزين وفرامل على الشاشة","On-screen steering arrows plus gas and brake pedals"],
       ["مؤقت يحسب زمن السباق لكل سيارة","A timer records each car's race time"],
       ["لوحة نتائج في النهاية توضح زمن كل سيارة والفائز","A race leaderboard at the end shows each time and the winner"]] },
-  { ico:"🚪", media:[{type:"video", src:"assets/portal-ar.mp4", lang:"ar", label:["النسخة العربية","Arabic version"]},{type:"video", src:"assets/portal-en.mp4", lang:"en", label:["النسخة الإنجليزية","English version"]}], objectives:[
+  { bts:[], ico:"🚪", media:[{type:"video", src:"assets/portal-ar.mp4", lang:"ar", label:["النسخة العربية","Arabic version"]},{type:"video", src:"assets/portal-en.mp4", lang:"en", label:["النسخة الإنجليزية","English version"]}], objectives:[
       ["ثلاث عوالم: الصحراء والثلج والشاطئ","Three worlds: Desert, Snow and Beach"],
       ["واجهة ثنائية اللغة: عربي وإنجليزي","Bilingual interface: Arabic and English"],
       ["فتح كل العوالم يوصلك لغرفة الاحتفال","Unlocking every world opens the celebration room"]] },
-  { ico:"🔥", media:[{type:"video", src:"assets/vr-firefighter.mp4"}], objectives:[
+  { bts:[], ico:"🔥", media:[{type:"video", src:"assets/vr-firefighter.mp4"}], objectives:[
       ["لاعب يسوق سيارة الإطفاء بمقود Logitech G29","One player drives the fire truck with a Logitech G29 wheel"],
       ["لاعب يطفي الحرائق بأذرع Meta Quest","The other puts out fires with Meta Quest controllers"],
       ["في اللعب الفردي يتولى الذكاء الاصطناعي الدور الناقص","In solo play, AI takes the missing role"],
@@ -1593,6 +1610,15 @@ function viewerHTML(q){
     ? `<video src="${esc(m.src)}" controls playsinline></video>`
     : `<img src="${esc(m.src)}" alt="${esc(m.alt || "")}">`;
 }
+/* behind the scenes: clips and photos from making each project */
+function btsHTML(q){
+  const items = q.bts || [];
+  const head = `<div class="bts"><h3>🎬 ${L("الكواليس","Behind the scenes")}</h3>`;
+  if (!items.length) return head + `<div class="bts-empty"><span class="px">${L("قريبًا","COMING SOON")}</span>${L("صور ومقاطع من مراحل بناء المشروع","Photos and clips from building this project")}</div></div>`;
+  return head + `<div class="bts-grid">${items.map((m, k) => `<button type="button" class="bts-item" data-b="${k}" aria-label="${esc(T(m.label || ["كواليس","Behind the scenes"]))}">${m.type === "video"
+    ? `<video src="${esc(m.src)}#t=0.5" preload="metadata" muted playsinline></video><span class="play">▶</span>`
+    : `<img src="${esc(m.src)}" alt="">`}${m.label ? `<span class="tlabel">${esc(T(m.label))}</span>` : ""}</button>`).join("")}</div></div>`;
+}
 function renderQuest(){
   const i = openQ, p = projects[i], q = QUEST[i];
   qm.setAttribute("aria-label", T(p.title));
@@ -1611,6 +1637,7 @@ function renderQuest(){
           <div class="qmeta"><span>${esc(p.category)}</span><span>${esc(T(p.kind))}</span><span>${esc(T(p.where))}</span><span class="px" style="color:#7BE3A8;font-size:8px">${L("مكتملة ✓","COMPLETE ✓")}</span></div>
           <div class="viewer" id="qViewer">${viewerHTML(q)}</div>
           ${q.media.length > 1 ? `<div class="thumbs">${q.media.map((m, k) => `<button type="button" class="${k === mediaI ? "on" : ""}" data-k="${k}" aria-label="${m.label ? esc(T(m.label)) : "Media " + (k + 1)}">${m.type === "video" ? `<video src="${esc(m.src)}#t=0.5" preload="metadata" muted></video><span class="play">▶</span>` : `<img src="${esc(m.src)}" alt="">`}${m.label ? `<span class="tlabel">${esc(T(m.label))}</span>` : ""}</button>`).join("")}</div>` : ""}
+          ${btsHTML(q)}
         </div>
         <div class="brief">
           <h3>${L("الوصف","Briefing")}</h3>
@@ -1628,6 +1655,9 @@ function renderQuest(){
   $("qNext").onclick = () => openQuest(i + 1);
   $("qClose").onclick = closeQuest;
   qm.querySelectorAll(".thumbs button").forEach(b => b.onclick = () => { mediaI = +b.dataset.k; renderQuest(); });
+  qm.querySelectorAll(".bts-item").forEach(b => b.onclick = () => { const m = (q.bts || [])[+b.dataset.b]; if (!m) return;
+    if (m.type === "video") openTheater(null, m.src); else { $("lbImg").src = m.src; $("lbImg").alt = ""; $("lbCap").textContent = m.label ? T(m.label) : ""; lb.hidden = false; } });
+  enhanceVideos(qm);
 }
 function openQuest(i){
   if (i < 0 || i >= projects.length) return;
@@ -1637,7 +1667,8 @@ function openQuest(i){
   $("qClose").focus();
 }
 function closeQuest(){
-  qm.hidden = true; document.body.style.overflow = "";
+  qm.querySelectorAll("video").forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); });
+  qm.hidden = true; qm.innerHTML = ""; document.body.style.overflow = "";
   const b = $("quests").querySelector(`[data-i="${openQ}"]`); b && b.focus(); openQ = -1;
 }
 qm.addEventListener("click", e => { if (e.target === qm) closeQuest(); });
@@ -1649,6 +1680,48 @@ addEventListener("keydown", e => {
 });
 function render(){ renderQuests(); if (!qm.hidden) renderQuest(); }
 
+/* videos: "enlarge" opens a big player inside the site (no browser fullscreen); closing stops it */
+function openTheater(v, srcOverride){
+  const src = srcOverride || (v && (v.currentSrc || v.getAttribute("src")));
+  if (!src) return;
+  const start = v ? v.currentTime : 0;
+  if (v) v.pause();
+  const ov = document.createElement("div");
+  ov.className = "theater"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+  ov.innerHTML = `<button type="button" class="th-close">✕ ${L("تصغير","Close")}</button><video controls playsinline controlslist="nofullscreen noremoteplayback" disablepictureinpicture></video>`;
+  const tv = ov.querySelector("video");
+  tv.src = src.split("#")[0];
+  tv.addEventListener("loadedmetadata", () => { try { tv.currentTime = start; } catch(_){} tv.play().catch(() => {}); }, { once: true });
+  document.body.appendChild(ov);
+  const close = () => {
+    if (v) { try { v.currentTime = tv.currentTime; } catch(_){} }
+    tv.pause(); tv.removeAttribute("src"); tv.load(); ov.remove();
+    document.removeEventListener("keydown", onKey, true);
+  };
+  const onKey = e => { if (e.key === "Escape"){ e.stopPropagation(); e.preventDefault(); close(); } };
+  ov.querySelector(".th-close").onclick = close;
+  ov.addEventListener("click", e => { if (e.target === ov) close(); });
+  document.addEventListener("keydown", onKey, true);
+  ov.querySelector(".th-close").focus();
+}
+function enhanceVideos(root){
+  (root || document).querySelectorAll("video[controls]").forEach(v => {
+    if (v._enh || v.closest(".theater")) return; v._enh = true;
+    v.setAttribute("controlslist", "nofullscreen noremoteplayback"); v.disablePictureInPicture = true;
+    const host = v.parentElement; if (!host) return;
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    const b = document.createElement("button"); b.type = "button"; b.className = "th-open"; b.innerHTML = "⛶ " + L("تكبير","Enlarge");
+    b.onclick = () => openTheater(v); host.appendChild(b);
+    v.addEventListener("dblclick", e => { e.preventDefault(); openTheater(v); });
+    v.addEventListener("webkitbeginfullscreen", () => { try { v.webkitExitFullscreen(); } catch(_){} setTimeout(() => openTheater(v), 60); });
+  });
+}
+/* if a browser still goes fullscreen on a video, bring it back into the site */
+document.addEventListener("fullscreenchange", () => {
+  const f = document.fullscreenElement;
+  if (f && f.tagName === "VIDEO" && !f.closest(".theater")) { document.exitFullscreen().catch(() => {}); openTheater(f); }
+});
+enhanceVideos(document);
 /* story as a circuit: pick a chapter on the trace, the board adds that part */
 (function(){
   const board = $("board"), parts = [...board.querySelectorAll("[data-s]")], chs = [...document.querySelectorAll("#chapters .ch")];
@@ -1962,7 +2035,7 @@ const jumpTo = id => { const t = $(id); if (t) scrollTo({ top: t.getBoundingClie
 /* project video */
 (function(){
   const m = $("vmodal"), v = $("vplayer");
-  const close = () => { v.pause(); m.hidden = true; $("videoBtn").focus(); };
+  const close = () => { v.pause(); try { v.currentTime = 0; } catch(_){} m.hidden = true; $("videoBtn").focus(); };
   $("videoBtn").onclick = () => { m.hidden = false; $("vclose").focus(); v.play().catch(() => {}); };
   $("vclose").onclick = close;
   m.addEventListener("click", e => { if (e.target === m) close(); });
