@@ -2080,6 +2080,14 @@ window.buildChar = function(src){
     setTimeout(() => hello(), 1200); setInterval(() => { if (home.dataset.mode === "idle") { home.dataset.mode = "wave"; setTimeout(() => home.dataset.mode = "idle", 2000); } }, 8000);
   }
 })();
+/* hobby cards: slide in when the section comes into view (shown right away if observers are missing) */
+(function(){
+  const hob = document.querySelector(".hob"); if (!hob) return;
+  if (!("IntersectionObserver" in window)) { hob.classList.add("seen"); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { hob.classList.add("seen"); io.disconnect(); } }, { threshold: .15 });
+  io.observe(hob);
+  setTimeout(() => hob.classList.add("seen"), 8000);   /* safety net */
+})();
 /* character companion: lives in the hexagon, follows you down, lands on the pad */
 (function(){
   const app = $("app"), b = $("buddy"), prop = $("buddyProp"), home = $("meHome"), pad = $("mePad");
