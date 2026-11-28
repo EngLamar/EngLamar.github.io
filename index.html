@@ -999,6 +999,33 @@ body::after{background:repeating-linear-gradient(0deg,rgba(11,59,36,.035) 0 1px,
 .warpflash::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,226,110,0) 0deg 5deg,rgba(255,226,110,.6) 5deg 10deg,rgba(255,226,110,0) 10deg 16deg);-webkit-mask-image:radial-gradient(circle,transparent 4%,#000 18%,transparent 66%);mask-image:radial-gradient(circle,transparent 4%,#000 18%,transparent 66%);animation:raysSpin 1.35s ease-out forwards}
 @keyframes sunFlash{0%{opacity:0}22%{opacity:1}50%{opacity:1}100%{opacity:0}}
 @keyframes raysSpin{from{transform:scale(.6) rotate(0)}to{transform:scale(1.5) rotate(28deg)}}
+/* smooth sunrise transition: only opacity and transform are animated */
+.sunrise{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;overflow:hidden;background:radial-gradient(circle at 50% 50%,#FFFFFF 0%,#FFF7CF 20%,#EEFBE0 50%,#E8F7EE 80%);transition:opacity .8s cubic-bezier(.4,0,.2,1);will-change:opacity;contain:strict}
+.sunrise i{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,1) 0 7%,rgba(255,255,255,0) 26%),repeating-conic-gradient(from 0deg,rgba(255,224,110,0) 0deg 5deg,rgba(255,224,110,.5) 5deg 10deg,rgba(255,224,110,0) 10deg 16deg);transform:scale(.75) rotate(0deg);transition:transform 2.1s cubic-bezier(.2,.7,.2,1);will-change:transform;backface-visibility:hidden}
+.sunrise.in{opacity:1}
+.sunrise.in i{transform:scale(1.1) rotate(24deg)}
+.sunrise.out{opacity:0;transition-duration:1s}
+/* the start screen during the transition: no filters or blur, transforms only */
+.hello.warp .hyper{animation:none;opacity:0}
+.hello.warp .sky{transform:none;filter:none}
+.hello.warp .floor i{animation-duration:1.6s}
+.hello .sun{transition:transform .9s cubic-bezier(.3,0,.2,1),opacity .9s}
+.hello.warp .sun{transform:scale(1.6);filter:none;opacity:.95}
+.hello.warp .mtn.l,.hello.warp .mtn.r{transition:transform .9s cubic-bezier(.3,0,.2,1)}
+/* sections come in gently, all at once */
+#app.unlocking > section,#app.unlocking > footer{animation:sectionSoft .7s ease-out both!important;animation-delay:0s!important}
+@keyframes sectionSoft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* phones: lighter effects so the whole page stays smooth */
+@media (max-width:820px),(pointer:coarse){
+  .sunrise i{width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax}
+  .bgfx i{filter:blur(36px);animation:none}
+  .bgfx::after{animation:none}
+  #app.unlocking > section,#app.unlocking > footer{animation:none!important}
+  .hello.warp h1,.hello.warp .bubble-hi{transform:none}
+  .hello.warp .mtn.l,.hello.warp .mtn.r{transform:none}
+  .hello .aur{filter:blur(14px)}
+  #app:not(.locked) nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(247,253,249,.96)}
+}
 /* the video player stays dark */
 .vbox{background:#0B1A12}
 </style>
@@ -1707,9 +1734,14 @@ const jumpTo = id => { const t = $(id); if (t) scrollTo({ top: t.getBoundingClie
     if (reduce){ unlock(); jumpTo(id); return; }
     const hello = document.querySelector(".hello");
     stick.classList.add("pulled");
-    setTimeout(() => hello.classList.add("warp"), 380);
-    setTimeout(() => { const fl = document.createElement("div"); fl.className = "warpflash"; document.body.appendChild(fl); setTimeout(() => fl.remove(), 1300); }, 1050);
-    setTimeout(() => { hello.classList.remove("warp"); stick.classList.remove("pulled"); unlock(); scrollTo({ top: 0, behavior: "instant" }); }, 1400);
+    /* one light layer that only fades and turns: cheap enough to stay smooth on phones */
+    const ov = document.createElement("div"); ov.className = "sunrise"; ov.setAttribute("aria-hidden", "true"); ov.innerHTML = "<i></i>";
+    document.body.appendChild(ov);
+    setTimeout(() => hello.classList.add("warp"), 200);
+    setTimeout(() => ov.classList.add("in"), 260);
+    setTimeout(() => { hello.classList.remove("warp"); stick.classList.remove("pulled"); unlock(); scrollTo({ top: 0, behavior: "instant" }); }, 1150);
+    setTimeout(() => ov.classList.add("out"), 1300);
+    setTimeout(() => ov.remove(), 2400);
   };
   stick.addEventListener("click", () => startGame("about"));
   /* nav links start the game too while it is locked */
