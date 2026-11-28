@@ -148,41 +148,99 @@ nav a:hover{color:var(--neon)}
 @keyframes gridPan{to{transform:translate(40px,40px)}}
 @media (prefers-reduced-motion:reduce){.bgfx *,.bgfx::after{animation:none!important}}
 /* character: shared look */
-.me-anchor,.buddy img{filter:drop-shadow(0 0 1px #39F28A) drop-shadow(0 0 1px #39F28A) drop-shadow(0 0 1px #39F28A) drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.char{filter:drop-shadow(0 0 1px #39F28A) drop-shadow(0 0 1px #39F28A) drop-shadow(0 0 1px #39F28A) drop-shadow(0 6px 10px rgba(0,0,0,.55))}
 .me-anchor.away{visibility:hidden}
+/* character rig: face expressions + floating hands */
+.char{position:relative;display:block;aspect-ratio:600/1100}
+.char > img{display:block;width:100%;height:100%}
+.char .face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.face .lids,.face .happy,.face .blush{opacity:0;transition:opacity .2s}
+.face .lids{animation:blinkLid 5.2s infinite;animation-delay:var(--bd,0s)}
+@keyframes blinkLid{0%,93%,100%{opacity:0}94%,97%{opacity:1}}
+.char[data-mode="wave"] .face .lids,.char[data-mode="cheer"] .face .lids,.char[data-mode="sing"] .face .lids{animation:none;opacity:0}
+.char[data-mode="wave"] .face .happy,.char[data-mode="cheer"] .face .happy,.char[data-mode="sing"] .face .happy,
+.char[data-mode="wave"] .face .blush,.char[data-mode="cheer"] .face .blush,.char[data-mode="sing"] .face .blush{opacity:1}
+.char .hand{position:absolute;width:20%;aspect-ratio:1;left:var(--x,12%);top:var(--y,62%);transform:rotate(var(--r,0deg));transform-origin:50% 90%;
+  transition:left .5s cubic-bezier(.3,1.3,.5,1),top .5s cubic-bezier(.3,1.3,.5,1),transform .5s;pointer-events:none}
+.char .hand.l{scale:-1 1}
+.char .hand svg{display:block;width:100%;height:100%;transform-origin:50% 90%;animation:var(--anim,handIdle) var(--dur,2.6s) ease-in-out infinite;animation-delay:var(--hd,0s)}
+.char .hand.r{--hd:-1.3s}
+@keyframes handIdle{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6%) rotate(6deg)}}
+@keyframes handWave{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(24deg)}}
+@keyframes handCheer{0%,100%{transform:translateY(0)}50%{transform:translateY(-14%)}}
+@keyframes handType{0%,100%{transform:translateY(0)}50%{transform:translateY(-10%) rotate(-6deg)}}
+@keyframes handPaddle{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(34deg)}}
+.char[data-mode="idle"] .hand.l{--x:10%;--y:60%;--r:-12deg}.char[data-mode="idle"] .hand.r{--x:73%;--y:60%;--r:12deg}
+.char[data-mode="wave"] .hand.l{--x:10%;--y:60%;--r:-12deg}
+.char[data-mode="wave"] .hand.r{--x:82%;--y:28%;--r:8deg;--anim:handWave;--dur:.7s;--hd:0s}
+.char[data-mode="cheer"] .hand.l{--x:-4%;--y:14%;--r:-24deg;--anim:handCheer;--dur:.45s}
+.char[data-mode="cheer"] .hand.r{--x:87%;--y:12%;--r:24deg;--anim:handCheer;--dur:.45s;--hd:-.22s}
+.char[data-mode="zap"] .hand.l{--x:27%;--y:58%;--r:-8deg;--anim:handType;--dur:.26s}
+.char[data-mode="zap"] .hand.r{--x:56%;--y:58%;--r:8deg;--anim:handType;--dur:.26s;--hd:-.13s}
+.char[data-mode="swim"] .hand.l{--x:-8%;--y:42%;--r:-30deg;--anim:handPaddle;--dur:1.1s}
+.char[data-mode="swim"] .hand.r{--x:91%;--y:42%;--r:30deg;--anim:handPaddle;--dur:1.1s;--hd:-.55s}
+.char[data-mode="sing"] .hand.l{--x:10%;--y:60%;--r:-12deg}
+.char[data-mode="sing"] .hand.r{--x:56%;--y:45%;--r:-28deg;--anim:handCheer;--dur:.6s}
+.char[data-mode="vr"] .hand.l{--x:6%;--y:31%;--r:-18deg;--anim:handType;--dur:1.2s}
+.char[data-mode="vr"] .hand.r{--x:77%;--y:29%;--r:18deg;--anim:handType;--dur:1.2s;--hd:-.6s}
+.char[data-mode="snap"] .hand.l{--x:32%;--y:65%;--r:-10deg;--anim:handType;--dur:1.8s}
+.char[data-mode="snap"] .hand.r{--x:53%;--y:63%;--r:10deg;--anim:handType;--dur:1.8s;--hd:-.2s}
 /* player card: standing in the hexagon */
 .avatar-wrap{position:relative}
-.me-home{position:absolute;left:50%;bottom:6%;height:122%;width:auto;translate:-50% 0;transform-origin:50% 100%;animation:idle 2.6s ease-in-out infinite}
+.me-home{position:absolute;left:50%;bottom:6%;height:122%;translate:-50% 0;transform-origin:50% 100%;animation:idle 2.6s ease-in-out infinite}
 @keyframes idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.5deg)}}
 /* hobbies */
-.hob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.hb{position:relative;display:grid;justify-items:center;text-align:center;gap:6px;padding:26px 18px 20px;background:var(--surface);border:1px solid var(--line);--cut:14px;transition:transform .25s,border-color .25s,box-shadow .25s}
-.hb:hover{transform:translateY(-6px);border-color:var(--neon);box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 24px rgba(57,242,138,.18)}
-.hb-ico{width:78px;height:78px;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 50% 35%,#1E5C3B,#0A2016);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);margin-bottom:6px}
-.hb b{font-family:var(--display);font-size:19px}
-.hb small{color:var(--muted);font-size:13.5px;line-height:1.6;min-height:3.2em}
-.hb-bar{width:80%;height:8px;margin-top:6px;background:#0A1F14;border:1px solid var(--line);overflow:hidden}
-.hb-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--neon) 0 8px,var(--lime) 8px 10px);transition:width 1.1s ease}
-.hob.seen .hb-bar i{width:100%}
-.hob.seen .hb:nth-child(2) .hb-bar i{transition-delay:.1s}.hob.seen .hb:nth-child(3) .hb-bar i{transition-delay:.2s}.hob.seen .hb:nth-child(4) .hb-bar i{transition-delay:.3s}.hob.seen .hb:nth-child(5) .hb-bar i{transition-delay:.4s}.hob.seen .hb:nth-child(6) .hb-bar i{transition-delay:.5s}
-.h-game:hover .hb-ico{animation:hShake .4s steps(4) 2}
-.h-photo:hover .hb-ico{animation:hFlash .6s ease-out}
-.h-edit:hover .hb-ico{animation:hClap .5s ease-in-out}
-.h-foot:hover .hb-ico{animation:hRoll .8s ease-in-out}
-.h-bad:hover .hb-ico{animation:hSwing .6s ease-in-out}
-.h-bask:hover .hb-ico{animation:hBounce .7s cubic-bezier(.3,0,.5,1)}
-@keyframes hShake{25%{transform:translate(-3px,1px) rotate(-4deg)}75%{transform:translate(3px,-1px) rotate(4deg)}}
-@keyframes hFlash{0%{filter:brightness(1)}20%{filter:brightness(2.6) drop-shadow(0 0 16px #fff)}100%{filter:brightness(1)}}
-@keyframes hClap{40%{transform:rotate(-14deg) scale(1.08)}70%{transform:rotate(6deg)}}
-@keyframes hRoll{50%{transform:translateX(-14px) rotate(-200deg)}100%{transform:rotate(-360deg)}}
-@keyframes hSwing{30%{transform:rotate(-28deg)}60%{transform:rotate(18deg) translateY(-6px)}}
-@keyframes hBounce{30%{transform:translateY(-18px)}55%{transform:translateY(0) scaleY(.85)}75%{transform:translateY(-6px)}}
-@media (max-width:820px){.hob{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.hob{gap:10px}.hb{padding:20px 10px 16px}.hb-ico{width:62px;height:62px;font-size:32px}.hb b{font-size:16px}.hb small{font-size:12.5px}}
+.hob{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hb{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.3,1),border-color .3s,box-shadow .3s;opacity:0;transform:translateY(24px)}
+.hob.seen .hb{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1),border-color .3s,box-shadow .3s}
+.hob.seen .hb:nth-child(2){transition-delay:.1s}.hob.seen .hb:nth-child(3){transition-delay:.2s}.hob.seen .hb:nth-child(4){transition-delay:.3s}
+.hob.seen .hb:hover{transform:translateY(-8px);transition-delay:0s;border-color:var(--neon);box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 30px rgba(57,242,138,.2)}
+.hb-scene{position:relative;height:150px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 60%,rgba(57,242,138,.25),transparent 60%),linear-gradient(180deg,#0B2A1B,#071510)}
+.hb-scene::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.hb-ico{position:relative;z-index:1;font-size:58px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.hb:hover .hb-ico{transform:scale(1.15) rotate(-6deg)}
+.hb-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.hb-tag{align-self:flex-start;font-size:8px;color:#03200F;background:var(--neon);padding:3px 7px}
+.hb h3{margin:2px 0 0;font-family:var(--display);font-size:21px}
+.hb p{margin:0;color:var(--muted);font-size:14px;line-height:1.65;flex:1}
+.hb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hb-chips span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--neon-dim);color:var(--neon);background:rgba(57,242,138,.06)}
+/* gaming: a crosshair sweeps over the scene */
+.h-game .cross{position:absolute;width:64px;height:64px;border:2px solid rgba(255,74,61,.85);border-radius:50%;z-index:2;animation:aim 4s ease-in-out infinite}
+.h-game .cross::before,.h-game .cross::after{content:"";position:absolute;background:rgba(255,74,61,.85)}
+.h-game .cross::before{left:50%;top:-10px;bottom:-10px;width:2px;margin-left:-1px}
+.h-game .cross::after{top:50%;left:-10px;right:-10px;height:2px;margin-top:-1px}
+@keyframes aim{0%,100%{transform:translate(-60px,-24px)}30%{transform:translate(50px,18px)}55%{transform:translate(0,0) scale(.8)}60%{transform:translate(0,0) scale(1)}80%{transform:translate(-30px,30px)}}
+.hud-ammo{position:absolute;bottom:8px;inset-inline-end:10px;font-size:7px;color:#B8FF3C;z-index:2}
+/* photography: viewfinder + flash */
+.h-photo .vf{position:absolute;inset:18px 26px;z-index:2}
+.h-photo .vf i{position:absolute;width:18px;height:18px;border:2px solid #E2F8EA}
+.h-photo .vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.h-photo .vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.h-photo .vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.h-photo .vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.h-photo .hb-scene::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;z-index:3;animation:camFlash 3.6s ease-out infinite}
+@keyframes camFlash{0%,86%{opacity:0}88%{opacity:.85}100%{opacity:0}}
+.rec{position:absolute;top:10px;inset-inline-start:12px;font-size:7px;color:#FF4A3D;z-index:2;animation:blink 1s steps(2) infinite}
+/* editing: film strip rolling + timeline */
+.h-edit .film{position:absolute;left:0;right:0;top:50%;height:66px;margin-top:-33px;background:repeating-linear-gradient(90deg,#0D3322 0 40px,#123F29 40px 44px);border-block:8px solid #061209;animation:roll 3s linear infinite;opacity:.9}
+.h-edit .film::before,.h-edit .film::after{content:"";position:absolute;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#B8FF3C 0 6px,transparent 6px 14px);opacity:.5}
+.h-edit .film::before{top:-6px}.h-edit .film::after{bottom:-6px}
+@keyframes roll{to{background-position:44px 0}}
+.tl-bar{position:absolute;left:14px;right:14px;bottom:10px;height:6px;background:#0A1F14;border-radius:3px;z-index:2;overflow:hidden}
+.tl-bar i{display:block;height:100%;width:30%;background:linear-gradient(90deg,var(--neon),var(--lime));animation:play 4s linear infinite}
+@keyframes play{from{width:0}to{width:100%}}
+/* sports: three balls take turns bouncing */
+.h-sport .field{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,rgba(226,248,234,.25) 49.5% 50.5%,transparent 50.5%),radial-gradient(circle at 50% 50%,transparent 26px,rgba(226,248,234,.25) 27px 28px,transparent 29px),linear-gradient(180deg,#0E3A23,#0A2A19)}
+.h-sport .ball{position:relative;z-index:1;font-size:40px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));animation:hop 1.8s cubic-bezier(.3,0,.5,1) infinite}
+.h-sport .hb-scene{display:flex;justify-content:center;align-items:center;gap:18px}
+.h-sport .b2{animation-delay:.3s}.h-sport .b3{animation-delay:.6s}
+@keyframes hop{0%,60%,100%{transform:translateY(10px) scaleY(.92)}25%{transform:translateY(-26px) scaleY(1.05)}}
+@media (max-width:1000px){.hob{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.hob{grid-template-columns:1fr;gap:14px}.hb-scene{height:130px}}
+@media (prefers-reduced-motion:reduce){.hb-scene *,.hb-scene::before{animation:none!important}.hb{opacity:1;transform:none}}
 /* contact: landing pad */
 .contact{position:relative}
 .landing{position:absolute;inset-inline-end:clamp(24px,5vw,60px);bottom:44px;width:150px;height:200px;display:grid;justify-items:center;align-content:end;pointer-events:none}
-.landing .me-pad{position:absolute;z-index:2;left:50%;bottom:26px;height:150px;width:auto;translate:-50% 0;transform-origin:50% 100%}
+.landing .me-pad{position:absolute;z-index:2;left:50%;bottom:26px;height:150px;translate:-50% 0;transform-origin:50% 100%}
 .landing .me-pad.landed{animation:land .5s cubic-bezier(.3,1.6,.5,1),idle 2.6s ease-in-out .5s infinite}
 @keyframes land{0%{transform:scaleY(.82) scaleX(1.1)}100%{transform:none}}
 .pad-top{position:relative;z-index:1;width:140px;height:18px;background:repeating-linear-gradient(90deg,#1C8A4E 0 14px,#16703F 14px 16px);border-top:4px solid #B8FF3C;box-shadow:0 6px 0 #0A3A22,0 0 24px rgba(184,255,60,.45)}
@@ -191,39 +249,39 @@ nav a:hover{color:var(--neon)}
 .pad-label{margin-top:12px;font-size:8px;color:#B8FF3C}
 @media (max-width:760px){.landing{position:relative;inset:auto;margin:10px auto 0;height:190px}}
 /* floating companion */
-.buddy{position:fixed;left:0;top:0;z-index:35;width:86px;pointer-events:none;opacity:0;transform:translate(var(--x,0),var(--y,0));transition:transform .8s cubic-bezier(.3,1.25,.5,1),width .8s cubic-bezier(.3,1.25,.5,1),opacity .2s}
+.buddy{position:fixed;left:0;top:0;z-index:35;width:86px;pointer-events:none;opacity:0;transform:translate(var(--x,0),var(--y,0));transition:transform .9s cubic-bezier(.45,.05,.2,1),width .9s cubic-bezier(.45,.05,.2,1),opacity .25s ease;will-change:transform}
 .buddy.show{opacity:1}
 .buddy.snap{transition:none}
-.buddy img{display:block;width:100%;height:auto;transform-origin:50% 100%}
+.buddy .char{transform-origin:50% 100%}
 #app.locked ~ .buddy,.buddy:not(.show) .prop{display:none}
 .buddy .prop{position:absolute;left:50%;top:-34px;translate:-50% 0;font-size:28px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));opacity:0;transition:opacity .3s}
 .buddy[data-st="dock"] .prop:not(:empty){opacity:1}
-.buddy[data-st="dock"] img{animation:idle 2.6s ease-in-out infinite}
-.buddy[data-st="dock"][data-act="story"] img{animation:aZap .5s steps(3) infinite}
+.buddy[data-st="dock"] .char{animation:idle 2.6s ease-in-out infinite}
+.buddy[data-st="dock"][data-act="story"] .char{animation:aZap .5s steps(3) infinite}
 .buddy[data-act="story"] .prop{animation:propBlink .5s steps(2) infinite}
 @keyframes aZap{33%{transform:translateX(-2px) rotate(-2deg)}66%{transform:translateX(2px) rotate(2deg)}}
 @keyframes propBlink{50%{opacity:.3}}
-.buddy[data-st="dock"][data-act="aqua"] img{animation:aSwim 2.2s ease-in-out infinite}
+.buddy[data-st="dock"][data-act="aqua"] .char{animation:aSwim 2.2s ease-in-out infinite}
 .buddy[data-act="aqua"] .prop{animation:propRise 2.2s ease-in infinite}
 @keyframes aSwim{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(6deg) translateY(-10px)}}
 @keyframes propRise{0%{transform:translateY(20px);opacity:0}30%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
-.buddy[data-st="dock"][data-act="ted"] img{animation:aSing .6s ease-in-out infinite alternate}
+.buddy[data-st="dock"][data-act="ted"] .char{animation:aSing .6s ease-in-out infinite alternate}
 .buddy[data-act="ted"] .prop{left:85%;top:22%;font-size:24px;animation:propTilt .6s ease-in-out infinite alternate}
 @keyframes aSing{to{transform:scale(1.05,0.96)}}
 @keyframes propTilt{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
-.buddy[data-st="dock"][data-act="ramlah"] img{animation:aWave 1.2s ease-in-out infinite}
+.buddy[data-st="dock"][data-act="ramlah"] .char{animation:aWave 1.2s ease-in-out infinite}
 @keyframes aWave{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-.buddy[data-st="dock"][data-act="projects"] img{animation:aLook 3s ease-in-out infinite}
+.buddy[data-st="dock"][data-act="projects"] .char{animation:aLook 3s ease-in-out infinite}
 .buddy[data-act="projects"] .prop{top:16%;font-size:34px;animation:none}
 @keyframes aLook{0%,40%{transform:scaleX(1)}50%,90%{transform:scaleX(-1)}}
-.buddy[data-st="dock"][data-act="achievements"] img{animation:aJump .9s cubic-bezier(.3,0,.5,1) infinite}
+.buddy[data-st="dock"][data-act="achievements"] .char{animation:aJump .9s cubic-bezier(.3,0,.5,1) infinite}
 .buddy[data-act="achievements"] .prop{animation:aJump .9s cubic-bezier(.3,0,.5,1) infinite}
 @keyframes aJump{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-22px)}80%{transform:translateY(0) scaleY(.9)}}
 .buddy[data-act="hobbies"] .prop{left:62%;top:58%;font-size:24px}
 .buddy[data-st="dock"][data-act="hobbies"]::after{content:"";position:absolute;left:58%;top:62%;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 30px 14px rgba(255,255,255,.8);opacity:0;animation:flash 2s ease-out infinite}
 @keyframes flash{0%,70%{opacity:0;transform:scale(.3)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
 @media (max-width:620px){.buddy .prop{font-size:22px;top:-26px}}
-@media (prefers-reduced-motion:reduce){.buddy{transition:none}.me-home,.buddy img,.landing .me-pad{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.buddy{transition:none}.me-home,.buddy .char,.landing .me-pad,.char .hand svg,.face .lids{animation:none!important}}
 /* greeting: an arcade screen */
 .hello{display:grid;justify-items:center;gap:0;padding:28px 0 10px}
 .hello .screen{position:relative;width:100%;min-height:min(66vh,560px);display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:60px 20px 90px;overflow:hidden;border-radius:34px;border:10px solid #10261A;outline:2px solid var(--neon-dim);outline-offset:-2px;background:radial-gradient(ellipse at 50% 45%,#0F3A25 0%,#071711 60%,#030A06 100%);box-shadow:inset 0 0 80px rgba(0,0,0,.8),0 0 0 2px #0A1A12,0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(57,242,138,.12);--rx:min(40vw,440px);--ry:min(17vw,150px)}
@@ -848,7 +906,7 @@ footer .px{color:var(--neon-dim);display:block;margin-top:8px;font-size:9px}
   <div class="hero cut">
     <div class="avatar-wrap">
       <div class="avatar" aria-hidden="true"></div>
-      <img class="me-anchor me-home" id="meHome" src="assets/me.png" alt="شخصيتي" data-en-alt="My character">
+      <span class="me-anchor me-home char" id="meHome" role="img" aria-label="شخصيتي" data-en-label="My character"><img src="assets/me.png" alt=""></span>
     </div>
     <div>
       <span class="card-tag" data-en="🎮 PLAYER CARD · ABOUT ME">🎮 بطاقة اللاعب · نبذة عني</span>
@@ -1159,12 +1217,30 @@ footer .px{color:var(--neon-dim);display:block;margin-top:8px;font-size:9px}
   <section id="hobbies">
     <div class="head"><div><span class="px" data-en="SIDE QUESTS">مهام جانبية</span><h2 data-en="Things I love">أشياء أحبها</h2><p class="sec-sub" data-en="What I'm up to when I'm not building something.">اللي أسويه لما ما أكون أبني شي.</p></div></div>
     <div class="hob">
-      <div class="hb h-game cut"><span class="hb-ico" aria-hidden="true">🎮</span><b data-en="Gaming">القيمنق</b><small data-en="I play, and pay attention to how the games I love are made.">ألعب، وأنتبه لكيف تنصنع الألعاب اللي أحبها.</small><span class="hb-bar"><i></i></span></div>
-      <div class="hb h-photo cut"><span class="hb-ico" aria-hidden="true">📸</span><b data-en="Photography">التصوير</b><small data-en="Catching moments and the small details.">ألتقط اللحظات والتفاصيل الصغيرة.</small><span class="hb-bar"><i></i></span></div>
-      <div class="hb h-edit cut"><span class="hb-ico" aria-hidden="true">🎬</span><b data-en="Video editing">المونتاج</b><small data-en="Cutting clips together until they tell a story.">أقص اللقطات وأركّبها لين تصير قصة.</small><span class="hb-bar"><i></i></span></div>
-      <div class="hb h-foot cut"><span class="hb-ico" aria-hidden="true">⚽</span><b data-en="Football">كرة القدم</b><small data-en="A good match makes the whole day better.">مباراة حلوة تعدّل اليوم كله.</small><span class="hb-bar"><i></i></span></div>
-      <div class="hb h-bad cut"><span class="hb-ico" aria-hidden="true">🏸</span><b data-en="Badminton">الريشة الطائرة</b><small data-en="Speed, focus and a good smash.">سرعة وتركيز وضربة ساحقة.</small><span class="hb-bar"><i></i></span></div>
-      <div class="hb h-bask cut"><span class="hb-ico" aria-hidden="true">🏀</span><b data-en="Basketball">كرة السلة</b><small data-en="Passes, shots and lots of energy.">تمريرات ورميات وحماس.</small><span class="hb-bar"><i></i></span></div>
+      <article class="hb h-game">
+        <div class="hb-scene" aria-hidden="true"><span class="cross"></span><span class="hb-ico">🎮</span><span class="hud-ammo px">AMMO 30/30</span></div>
+        <div class="hb-body"><span class="hb-tag px" data-en="PLAYER">لاعب 1</span><h3 data-en="Video games">ألعاب الفيديو</h3>
+          <p data-en="Shooters are my favorite by far, and I love playing a good story game all the way to the end.">أحب ألعاب الشوتر أكثر شي، والتختيم حلو بعد.</p>
+          <div class="hb-chips"><span data-en="Shooters">شوتر</span><span data-en="Story runs">تختيم</span></div></div>
+      </article>
+      <article class="hb h-photo">
+        <div class="hb-scene" aria-hidden="true"><span class="vf"><i></i><i></i><i></i><i></i></span><span class="hb-ico">📸</span><span class="rec px">● REC</span></div>
+        <div class="hb-body"><span class="hb-tag px" data-en="FRAME">لقطة</span><h3 data-en="Photography">التصوير</h3>
+          <p data-en="Catching moments and the small details others walk past.">ألتقط اللحظات والتفاصيل الصغيرة اللي ممكن تفوت غيري.</p>
+          <div class="hb-chips"><span data-en="Moments">لحظات</span><span data-en="Details">تفاصيل</span></div></div>
+      </article>
+      <article class="hb h-edit">
+        <div class="hb-scene" aria-hidden="true"><span class="film"></span><span class="hb-ico">🎬</span><span class="tl-bar"><i></i></span></div>
+        <div class="hb-body"><span class="hb-tag px" data-en="CUT">مونتاج</span><h3 data-en="Video editing">المونتاج</h3>
+          <p data-en="Cutting clips together until they tell a story.">أقص اللقطات وأركّبها لين تصير قصة.</p>
+          <div class="hb-chips"><span data-en="Cut">قص</span><span data-en="Rhythm">إيقاع</span><span data-en="Story">قصة</span></div></div>
+      </article>
+      <article class="hb h-sport">
+        <div class="hb-scene" aria-hidden="true"><span class="field"></span><span class="ball b1">⚽</span><span class="ball b2">🏸</span><span class="ball b3">🏀</span></div>
+        <div class="hb-body"><span class="hb-tag px" data-en="SPORTS">رياضة</span><h3 data-en="Sports">الرياضة</h3>
+          <p data-en="Football, badminton and basketball: speed, teamwork and a lot of energy.">كرة القدم والريشة الطائرة وكرة السلة: سرعة وتعاون وحماس.</p>
+          <div class="hb-chips"><span data-en="⚽ Football">⚽ كرة القدم</span><span data-en="🏸 Badminton">🏸 الريشة</span><span data-en="🏀 Basketball">🏀 السلة</span></div></div>
+      </article>
     </div>
   </section>
 
@@ -1183,7 +1259,7 @@ footer .px{color:var(--neon-dim);display:block;margin-top:8px;font-size:9px}
         <a href="https://github.com/EngLamar" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <div class="landing" aria-hidden="true">
-        <img class="me-anchor me-pad away" id="mePad" src="assets/me.png" alt="">
+        <span class="me-anchor me-pad away char" id="mePad" data-mode="wave"><img src="assets/me.png" alt=""></span>
         <span class="pad-beam"></span><span class="pad-top"></span>
         <span class="pad-label px" data-en="LANDING ZONE">نقطة الهبوط</span>
       </div>
@@ -1191,7 +1267,7 @@ footer .px{color:var(--neon-dim);display:block;margin-top:8px;font-size:9px}
   </section>
 
   <footer>© <span id="year"></span> <span data-en="Lamar Bader Altalhi">لمار بدر الطلحي</span><span class="px" data-en="GAME SAVED ✓">تم حفظ اللعبة ✓</span></footer>
-  <div class="buddy" id="buddy" aria-hidden="true"><span class="prop" id="buddyProp"></span><img src="assets/me.png" alt=""></div>
+  <div class="buddy" id="buddy" aria-hidden="true"><span class="prop" id="buddyProp"></span><span class="char"><img src="assets/me.png" alt=""></span></div>
 </div>
 
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="AquaVenture video">
@@ -1773,19 +1849,38 @@ $("langBtn").onclick = () => { LANG = LANG === "en" ? "ar" : "en"; try { localSt
     if (Math.abs(d) > 6) last = y;
   }, { passive:true });
 })();
+/* character rig: blinking eyes, happy face, floating hands that act out each section */
+(function(){
+  const HAND = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 37c-6-3-8-11-7-17 1-5 5-6 7-3V8c0-3 4-4 5-1V5c0-3 5-3 5 0v2c1-3 5-3 5 0v3c1-3 5-2 5 1v13c0 8-6 14-13 14z" fill="#BEF7CE" stroke="#08341E" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const FACE = '<svg class="face" viewBox="0 0 600 1100" aria-hidden="true">' +
+    '<g class="lids"><ellipse cx="190" cy="456" rx="64" ry="34" fill="#BEF7CE"/><ellipse cx="437" cy="438" rx="62" ry="34" fill="#BEF7CE"/>' +
+      '<path d="M128 456Q190 484 252 452M377 438Q437 464 497 432" fill="none" stroke="#08341E" stroke-width="12" stroke-linecap="round"/></g>' +
+    '<g class="happy"><ellipse cx="190" cy="456" rx="64" ry="34" fill="#BEF7CE"/><ellipse cx="437" cy="438" rx="62" ry="34" fill="#BEF7CE"/>' +
+      '<path d="M138 470Q190 418 242 468M385 452Q437 402 489 448" fill="none" stroke="#08341E" stroke-width="12" stroke-linecap="round"/></g>' +
+    '<g class="blush"><ellipse cx="172" cy="512" rx="36" ry="15" fill="rgba(255,110,140,.5)"/><ellipse cx="462" cy="496" rx="36" ry="15" fill="rgba(255,110,140,.5)"/></g></svg>';
+  document.querySelectorAll(".char").forEach((c, i) => {
+    c.insertAdjacentHTML("beforeend", FACE + '<i class="hand l">' + HAND + '</i><i class="hand r">' + HAND + '</i>');
+    c.style.setProperty("--bd", (i * 1.7) + "s");
+    if (!c.dataset.mode) c.dataset.mode = "idle";
+  });
+  /* in the player card: wave hello every few seconds */
+  const home = $("meHome");
+  if (home){ setInterval(() => { home.dataset.mode = "wave"; setTimeout(() => home.dataset.mode = "idle", 2400); }, 7000); setTimeout(() => { home.dataset.mode = "wave"; setTimeout(() => home.dataset.mode = "idle", 2400); }, 900); }
+})();
 /* character companion: lives in the hexagon, follows you down, lands on the pad */
 (function(){
   const app = $("app"), b = $("buddy"), prop = $("buddyProp"), home = $("meHome"), pad = $("mePad");
   if (!b || !home || !pad) return;
   const RATIO = 1100 / 600;
   const ACTS = { story:"⚡", aqua:"🫧", ted:"🎤", ramlah:"🤖", projects:"🥽", achievements:"🏆", hobbies:"📸" };
+  const POSES = { story:"zap", aqua:"swim", ted:"sing", ramlah:"wave", projects:"vr", achievements:"cheer", hobbies:"snap", contact:"wave" };
   let state = "home", t;
   const dock = () => { const w = innerWidth < 620 ? 62 : 86, m = innerWidth < 620 ? 10 : 18;
     return { x: LANG === "en" ? innerWidth - w - m : m, y: innerHeight - w * RATIO - m, w }; };
   const rectOf = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; };
   const place = r => { b.style.setProperty("--x", r.x + "px"); b.style.setProperty("--y", r.y + "px"); b.style.width = r.w + "px"; };
   function go(next){
-    if (next === state){ if (state === "dock") place(dock()); return; }
+    if (next === state){ if (state === "dock") place(dock()); else if (b.classList.contains("show")) place(rectOf(state === "home" ? home : pad)); return; }
     const prev = state; state = next; b.dataset.st = next; clearTimeout(t);
     if (next === "dock"){
       const from = prev === "home" ? home : prev === "pad" ? pad : null;
@@ -1796,20 +1891,21 @@ $("langBtn").onclick = () => { LANG = LANG === "en" ? "ar" : "en"; try { localSt
       const to = next === "home" ? home : pad;
       if (prev !== "dock"){ b.classList.add("snap"); place(rectOf(prev === "home" ? home : pad)); void b.offsetWidth; b.classList.remove("snap"); (prev === "home" ? home : pad).classList.add("away"); }
       b.classList.add("show"); place(rectOf(to));
-      t = setTimeout(() => { if (state !== next) return; to.classList.remove("away"); b.classList.remove("show"); if (next === "pad"){ pad.classList.remove("landed"); void pad.offsetWidth; pad.classList.add("landed"); } }, 820);
+      t = setTimeout(() => { if (state !== next) return; to.classList.remove("away"); b.classList.remove("show"); if (next === "pad"){ pad.classList.remove("landed"); void pad.offsetWidth; pad.classList.add("landed"); } }, 920);
     }
   }
   function update(){
     if (app.classList.contains("locked")){ b.classList.remove("show"); return; }
     const hr = home.getBoundingClientRect(), pr = pad.getBoundingClientRect();
-    go(hr.bottom > 70 ? "home" : (pr.top < innerHeight - 20 && pr.bottom > 0 ? "pad" : "dock"));
+    const homeLine = state === "home" ? 40 : 110;   /* a little hysteresis so it does not flicker at the edge */
+    go(hr.bottom > homeLine ? "home" : (pr.top < innerHeight - 20 && pr.bottom > 0 ? "pad" : "dock"));
   }
   addEventListener("scroll", update, { passive:true });
   addEventListener("resize", update);
   window.buddyUpdate = update;
   if ("IntersectionObserver" in window){
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
-      const k = e.target.id; b.dataset.act = ACTS[k] ? k : ""; prop.textContent = ACTS[k] || ""; }), { rootMargin:"-45% 0px -45% 0px" });
+      const k = e.target.id; b.dataset.act = ACTS[k] ? k : ""; prop.textContent = ACTS[k] || ""; const bc = b.querySelector(".char"); if (bc) bc.dataset.mode = POSES[k] || "idle"; }), { rootMargin:"-45% 0px -45% 0px" });
     ["about","story","featured","aqua","ted","ramlah","projects","achievements","hobbies","contact"].forEach(id => { const el = $(id); el && io.observe(el); });
     const hob = document.querySelector(".hob");
     if (hob) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)){ hob.classList.add("seen"); o.disconnect(); } }, { threshold:.3 }).observe(hob);
