@@ -2139,14 +2139,21 @@ window.buildChar = function(src){
 (function(){
   const stick = $("startStick"); if (!stick) return;
   const lever = stick.querySelector("i"), tag = stick.querySelector(".tag");
-  const touch = matchMedia("(pointer: coarse)").matches;
-  if (!touch) return;
-  if (tag){ tag.innerHTML = "اسحبني ↓"; tag.dataset.en = "PULL ME ↓"; delete tag._ar; }
-  const hint = document.querySelector(".stick-label small");
-  if (hint){ hint.innerHTML = "اسحب الذراع لتحت"; hint.dataset.en = "PULL THE STICK DOWN"; delete hint._ar; }
+  const touch = matchMedia("(pointer: coarse)").matches || matchMedia("(hover: none)").matches ||
+                (navigator.maxTouchPoints || 0) > 0 || "ontouchstart" in window;
+  if (touch){
+    if (tag){ tag.innerHTML = "اسحبني ↓"; tag.dataset.en = "PULL ME ↓"; delete tag._ar; }
+    const hint = document.querySelector(".stick-label small");
+    if (hint){ hint.innerHTML = "اسحب الذراع لتحت"; hint.dataset.en = "PULL THE STICK DOWN"; delete hint._ar; }
+  }
   stick.style.touchAction = "none";
-  let y0 = null, fired = false;
-  stick.addEventListener("pointerdown", e => { y0 = e.clientY; fired = false; lever.style.transition = "none"; try { stick.setPointerCapture(e.pointerId); } catch(_){} });
+  let y0 = null, fired = false, kind = "mouse";
+  stick.addEventListener("pointerdown", e => {
+    kind = e.pointerType || "mouse";
+    if (kind === "mouse") return;                 /* mouse: a normal click starts it */
+    y0 = e.clientY; fired = false; lever.style.transition = "none";
+    try { stick.setPointerCapture(e.pointerId); } catch(_){}
+  });
   stick.addEventListener("pointermove", e => {
     if (y0 === null || fired) return;
     const dy = Math.max(0, Math.min(70, e.clientY - y0));
@@ -2155,8 +2162,8 @@ window.buildChar = function(src){
   });
   const release = () => { if (y0 === null) return; y0 = null; lever.style.transition = "height .35s cubic-bezier(.3,1.8,.5,1)"; lever.style.height = ""; };
   stick.addEventListener("pointerup", release); stick.addEventListener("pointercancel", release);
-  /* a tap alone doesn't start it on touch; keyboard Enter/Space still does */
-  stick.addEventListener("click", e => { if (e.detail > 0){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  /* a finger tap alone doesn't start it; mouse clicks and keyboard Enter/Space still do */
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#startStick") && e.detail > 0 && kind !== "mouse"){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 })();
 /* replay the start-screen intro (pop, drop, glitch) after a language switch */
 function replayIntro(){
