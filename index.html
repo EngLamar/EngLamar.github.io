@@ -149,28 +149,57 @@ nav a:hover{color:var(--neon)}
 @media (prefers-reduced-motion:reduce){.bgfx *,.bgfx::after{animation:none!important}}
 /* character: shared look */
 .me-anchor.away{visibility:hidden}
-/* character: the drawing itself, moved as a whole */
+/* character: the drawing; at rest it is untouched, in poses its arm is redrawn so it can move */
 .char{position:relative;display:block;aspect-ratio:929/1602}
-.char .body{position:absolute;inset:0;transform-origin:50% 100%}
-.char .body img{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(11,59,36,.2));pointer-events:none;user-select:none}
-.char[data-mode="idle"] .body{animation:bIdle 3s ease-in-out infinite}
-.char[data-mode="wave"] .body{animation:bSway 1.2s ease-in-out infinite}
-.char[data-mode="cheer"] .body{animation:bJump .8s cubic-bezier(.3,0,.5,1) infinite}
-.char[data-mode="zap"] .body{animation:bZap .4s steps(3) infinite}
-.char[data-mode="swim"] .body{animation:bSwim 2.2s ease-in-out infinite}
-.char[data-mode="sing"] .body{animation:bSing .6s ease-in-out infinite alternate}
-.char[data-mode="vr"] .body{animation:bLook 3s ease-in-out infinite}
-.char[data-mode="snap"] .body{animation:bIdle 1.6s ease-in-out infinite}
-.char[data-mode="salute"] .body{animation:bProud 2.4s ease-in-out infinite}
-@keyframes bIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.5%) rotate(-1.2deg)}}
-@keyframes bSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@keyframes bJump{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-10%)}80%{transform:translateY(0) scaleY(.94)}}
-@keyframes bZap{33%{transform:translateX(-1.5%) rotate(-1.5deg)}66%{transform:translateX(1.5%) rotate(1.5deg)}}
-@keyframes bSwim{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(6deg) translateY(-4%)}}
-@keyframes bSing{to{transform:scale(1.04,.97)}}
-@keyframes bLook{0%,40%{transform:scaleX(1)}50%,90%{transform:scaleX(-1)}}
-@keyframes bProud{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2%) scale(1.03)}}
+.char .body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 8px 10px rgba(11,59,36,.2)) contrast(1.05)}
+.char .body img{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.char:not([data-mode="idle"]) .base{-webkit-mask:var(--arm-hole) 0 0/100% 100% no-repeat;mask:var(--arm-hole) 0 0/100% 100% no-repeat}
+.char .limb{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;pointer-events:none}
+.char:not([data-mode="idle"]) .limb{opacity:1}
+.char .limb .arm{transform-box:view-box;transform-origin:640px 930px;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+/* whole-body moods */
+.char[data-mode="idle"] .body{animation:lmbIdle 3s ease-in-out infinite}
+.char[data-mode="wave"] .body{animation:lmbHop 1.2s ease-in-out infinite}
+.char[data-mode="cheer"] .body{animation:lmbJump .8s cubic-bezier(.3,0,.5,1) infinite}
+.char[data-mode="zap"] .body{animation:lmbZap .4s steps(3) infinite}
+.char[data-mode="swim"] .body{animation:lmbSwim 2.2s ease-in-out infinite}
+.char[data-mode="sing"] .body{animation:lmbSing .6s ease-in-out infinite alternate}
+.char[data-mode="vr"] .body{animation:lmbIdle 2s ease-in-out infinite}
+.char[data-mode="snap"] .body{animation:lmbIdle 1.6s ease-in-out infinite}
+.char[data-mode="salute"] .body{animation:lmbProud 2.4s ease-in-out infinite}
+@keyframes lmbIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.5%) rotate(-1.2deg)}}
+@keyframes lmbHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
+@keyframes lmbJump{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-10%)}80%{transform:translateY(0) scaleY(.94)}}
+@keyframes lmbZap{33%{transform:translateX(-1.5%) rotate(-1.5deg)}66%{transform:translateX(1.5%) rotate(1.5deg)}}
+@keyframes lmbSwim{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(6deg) translateY(-4%)}}
+@keyframes lmbSing{to{transform:scale(1.04,.97)}}
+@keyframes lmbProud{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2%) scale(1.03)}}
+/* arm poses (forward/up = counter-clockwise) */
+.char[data-mode="wave"] .arm{animation:lmaWave .55s ease-in-out infinite alternate}
+@keyframes lmaWave{from{transform:rotate(-125deg)}to{transform:rotate(-160deg)}}
+.char[data-mode="cheer"] .arm{animation:lmaCheer .4s ease-in-out infinite alternate}
+@keyframes lmaCheer{from{transform:rotate(-155deg)}to{transform:rotate(-178deg)}}
+.char[data-mode="zap"] .arm{animation:lmaType .2s ease-in-out infinite alternate}
+@keyframes lmaType{from{transform:rotate(-55deg)}to{transform:rotate(-70deg)}}
+.char[data-mode="swim"] .arm{animation:lmaSwim 1.1s ease-in-out infinite}
+@keyframes lmaSwim{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-150deg)}}
+.char[data-mode="sing"] .arm{animation:lmaSing .6s ease-in-out infinite alternate}
+@keyframes lmaSing{from{transform:rotate(-112deg)}to{transform:rotate(-124deg)}}
+.char[data-mode="vr"] .arm{transform:rotate(-168deg)}
+.char[data-mode="snap"] .arm{transform:rotate(-82deg)}
+.char[data-mode="salute"] .arm{transform:rotate(-172deg)}
 @media (prefers-reduced-motion:reduce){.char *{animation:none!important;transition:none!important}}
+/* speech bubbles */
+.say{position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50% 0;width:max-content;max-width:200px;padding:6px 12px;border-radius:14px;background:#fff;color:var(--ink);font:600 13px/1.4 var(--body);box-shadow:0 6px 16px rgba(11,59,36,.18);border:2px solid var(--neon);opacity:0;transform:translateY(6px) scale(.9);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none;z-index:3;text-align:center}
+.say::after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border:7px solid transparent;border-top-color:var(--neon);border-bottom:0}
+.say.on{opacity:1;transform:none}
+.buddy .say{bottom:calc(100% + 30px)}
+.avatar-wrap .say{bottom:auto;top:-18px}
+.me-home{cursor:pointer;pointer-events:auto}
+#app[dir="rtl"] .buddy .say{left:0;translate:0}
+#app[dir="ltr"] .buddy .say{left:auto;right:0;translate:0}
+.buddy .say::after{left:40px;translate:0}
+#app[dir="ltr"] .buddy .say::after{left:auto;right:30px}
 /* player card: standing in the hexagon */
 .avatar-wrap{position:relative}
 .me-home{position:absolute;left:50%;bottom:6%;height:122%;translate:-50% 0;transform-origin:50% 100%;animation:idle 2.6s ease-in-out infinite}
@@ -1984,16 +2013,35 @@ $("langBtn").onclick = () => { LANG = LANG === "en" ? "ar" : "en"; try { localSt
     if (Math.abs(d) > 6) last = y;
   }, { passive:true });
 })();
-/* put the drawing in every .char; a little wave from the player card now and then */
-(function(){
+/* build the character in every .char: the drawing + a redrawn arm for poses */
+window.buildChar = function(src){
+  const hole = "M0 0H929V1602H0Z M592 878L640 884L690 930L716 1040L724 1180L716 1330L606 1330L594 1150Z";
+  const mask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 929 1602' preserveAspectRatio='none'><path fill-rule='evenodd' d='${hole}'/></svg>`)}")`;
+  const LIMB = `<svg class="limb" viewBox="0 0 929 1602" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M582 905C590 1000 592 1080 586 1130" fill="none" stroke="#111" stroke-width="15" stroke-linecap="round"/>
+    <g class="arm" stroke="#111" stroke-width="20" stroke-linejoin="round">
+      <path d="M598 900C640 880 690 905 696 960L704 1140Q650 1168 604 1144L596 960Z" fill="#FAFAFA"/>
+      <path d="M610 1140Q652 1158 696 1138L700 1214Q700 1250 656 1252Q612 1250 612 1214Z" fill="#FCEFEC"/>
+      <path d="M608 1144Q652 1162 700 1140" fill="none" stroke-width="10"/>
+    </g></svg>`;
   document.querySelectorAll(".char").forEach(c => {
-    c.insertAdjacentHTML("beforeend", '<span class="body"><img src="assets/me.png" alt=""></span>');
+    c.style.setProperty("--arm-hole", mask);
+    c.insertAdjacentHTML("beforeend", `<span class="body"><img class="base" src="${src}" alt="">${LIMB}</span>`);
     if (!c.dataset.mode) c.dataset.mode = "idle";
   });
-  const home = $("meHome");
-  if (home){
-    const hello = () => { home.dataset.mode = "wave"; setTimeout(() => home.dataset.mode = "idle", 2400); };
-    setTimeout(hello, 900); setInterval(hello, 7000);
+};
+/* build the character, and let the one in the player card react */
+(function(){
+  buildChar("assets/me.png");
+  const say = (el, txt, ms) => { if (!el) return; el.textContent = txt; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), ms || 2600); };
+  window.charSay = say;
+  const home = $("meHome"), wrap = home && home.closest(".avatar-wrap");
+  if (home && wrap){
+    const bub = document.createElement("span"); bub.className = "say"; wrap.appendChild(bub);
+    const hello = (txt) => { home.dataset.mode = "wave"; say(bub, txt || L("هلا! أنا لمار 👋", "Hi! I'm Lamar 👋")); clearTimeout(home._t); home._t = setTimeout(() => home.dataset.mode = "idle", 2400); };
+    home.addEventListener("mouseenter", () => hello());
+    home.addEventListener("click", () => { home.dataset.mode = "cheer"; say(bub, L("يا هلا والله! 😄", "So glad you're here! 😄")); clearTimeout(home._t); home._t = setTimeout(() => home.dataset.mode = "idle", 2200); });
+    setTimeout(() => hello(), 1200); setInterval(() => { if (home.dataset.mode === "idle") { home.dataset.mode = "wave"; setTimeout(() => home.dataset.mode = "idle", 2000); } }, 8000);
   }
 })();
 /* character companion: lives in the hexagon, follows you down, lands on the pad */
@@ -2002,6 +2050,7 @@ $("langBtn").onclick = () => { LANG = LANG === "en" ? "ar" : "en"; try { localSt
   if (!b || !home || !pad) return;
   const RATIO = 1602 / 929;
   const ACTS = { origin:"💚", story:"⚡", aqua:"🫧", ted:"🎤", ramlah:"🤖", projects:"🥽", achievements:"🏆", hobbies:"📸" };
+  const LINES = { origin:["أنا من الطائف! 🌹","Taif is home! 🌹"], story:["هنا بدأت الحكاية ⚡","This is where it started ⚡"], aqua:["غواصتنا جابت المركز الأول! 🌊","Our sub took 1st place! 🌊"], ted:["سوّيت موقع TEDx 🎤","I built the TEDx site 🎤"], ramlah:["سلّم على رملة 🤖","Say hi to Ramla 🤖"], projects:["هنا أبني عوالم VR و AR 🥽","Building VR & AR worlds 🥽"], achievements:["الإنجازات! 🏆","Achievements unlocked! 🏆"], hobbies:["ابتسم، بصوّرك 📸","Say cheese! 📸"], contact:["تعال سلّم! 👋","Come say hi! 👋"] };
   const POSES = { origin:"salute", story:"zap", aqua:"swim", ted:"sing", ramlah:"wave", projects:"vr", achievements:"cheer", hobbies:"snap", contact:"wave" };
   let state = "home", t;
   const dock = () => { const w = innerWidth < 620 ? 62 : 86, m = innerWidth < 620 ? 10 : 18;
@@ -2034,7 +2083,7 @@ $("langBtn").onclick = () => { LANG = LANG === "en" ? "ar" : "en"; try { localSt
   window.buddyUpdate = update;
   if ("IntersectionObserver" in window){
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
-      const k = e.target.id; b.dataset.act = ACTS[k] ? k : ""; prop.textContent = ACTS[k] || ""; const bc = b.querySelector(".char"); if (bc) bc.dataset.mode = POSES[k] || "idle"; }), { rootMargin:"-45% 0px -45% 0px" });
+      const k = e.target.id; b.dataset.act = ACTS[k] ? k : ""; prop.textContent = ACTS[k] || ""; const bc = b.querySelector(".char"); if (bc) bc.dataset.mode = POSES[k] || "idle"; if (LINES[k] && state === "dock" && window.charSay){ let sb = b.querySelector(".say"); if (!sb){ sb = document.createElement("span"); sb.className = "say"; b.appendChild(sb); } charSay(sb, T(LINES[k]), 2800); } }), { rootMargin:"-45% 0px -45% 0px" });
     ["about","origin","story","featured","aqua","ted","ramlah","projects","achievements","hobbies","contact"].forEach(id => { const el = $(id); el && io.observe(el); });
     const hob = document.querySelector(".hob");
     if (hob) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)){ hob.classList.add("seen"); o.disconnect(); } }, { threshold:.3 }).observe(hob);
