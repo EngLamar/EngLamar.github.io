@@ -988,6 +988,17 @@ body::after{background:repeating-linear-gradient(0deg,rgba(11,59,36,.035) 0 1px,
 .main h3{color:#A86F00}
 .honor h3{color:#5B21B6}
 .honor p{color:#6B5A8E}
+/* transition: sun rays burst out of the sun, then a warm light opens the page */
+.hello .hyper{background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,236,140,0) 0deg 4deg,rgba(255,236,140,.85) 4deg 9deg,rgba(255,236,140,0) 9deg 15deg);-webkit-mask-image:radial-gradient(circle at 50% 52%,transparent 3%,#000 12%,rgba(0,0,0,.65) 38%,transparent 68%);mask-image:radial-gradient(circle at 50% 52%,transparent 3%,#000 12%,rgba(0,0,0,.65) 38%,transparent 68%)}
+.hello.warp .hyper{animation:sunRays 1.15s cubic-bezier(.3,0,.3,1) forwards}
+@keyframes sunRays{0%{opacity:0;transform:scale(.4) rotate(0)}35%{opacity:1}100%{opacity:1;transform:scale(2.3) rotate(32deg)}}
+.hello.warp .sun{transform:scale(2.4);opacity:1;filter:drop-shadow(0 0 90px #FFE27A) brightness(1.7) saturate(1.2)}
+.hello.warp .floor i{animation-duration:1.6s}
+.hello.warp .sky{transform:scale(1.4);filter:brightness(1.5)}
+.warpflash{background:radial-gradient(circle at 50% 55%,#FFFFFF 0%,#FFF6BF 24%,#EAFBDA 55%,#E8F7EE 100%);animation:sunFlash 1.35s ease-out forwards;overflow:hidden}
+.warpflash::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,226,110,0) 0deg 5deg,rgba(255,226,110,.6) 5deg 10deg,rgba(255,226,110,0) 10deg 16deg);-webkit-mask-image:radial-gradient(circle,transparent 4%,#000 18%,transparent 66%);mask-image:radial-gradient(circle,transparent 4%,#000 18%,transparent 66%);animation:raysSpin 1.35s ease-out forwards}
+@keyframes sunFlash{0%{opacity:0}22%{opacity:1}50%{opacity:1}100%{opacity:0}}
+@keyframes raysSpin{from{transform:scale(.6) rotate(0)}to{transform:scale(1.5) rotate(28deg)}}
 /* the video player stays dark */
 .vbox{background:#0B1A12}
 </style>
