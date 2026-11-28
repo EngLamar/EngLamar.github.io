@@ -1492,7 +1492,7 @@ const projects = [
   { title:["محاكاة رجال الإطفاء VR","VR Firefighter Simulation"], category:"VR", kind:["جماعي","Group"], where:["أكاديمية طويق","Tuwaiq Academy"], hue:18,
     desc:["محاكاة تعاونية للاعبَين: واحد يسوق سيارة الإطفاء بمقود Logitech G29، والثاني يطفي الحرائق بأذرع Meta Quest. في اللعب الفردي يتولى الذكاء الاصطناعي الدور الناقص. وسوّيت لها قاعدة بيانات Firebase وموقع إحصائيات لنتائج المهمات.",
           "A 2-player co-op simulation: one drives the fire truck with a Logitech G29 wheel while the other puts out fires with Meta Quest controllers. In solo play, AI fills the missing role. I also built its Firebase database and a stats website for mission results."],
-    stack:["Unity","C#","Meta Quest","Logitech G29","AI","Firebase"], demo:"", code:"" }
+    stack:["Unity","C#","Meta Quest","Logitech G29","AI","Firebase"], demo:"", code:"", stats:"https://fire-fighters-vr.firebaseapp.com/" }
 ];
 const featuredCount = 3;
 
@@ -1596,7 +1596,7 @@ function viewerHTML(q){
 function renderQuest(){
   const i = openQ, p = projects[i], q = QUEST[i];
   qm.setAttribute("aria-label", T(p.title));
-  const links = [p.demo && `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${L("العرض ↖","Demo ↗")}</a>`, p.code && `<a href="${esc(p.code)}" target="_blank" rel="noopener">${L("الكود ↖","Code ↗")}</a>`].filter(Boolean).join("");
+  const links = [p.stats && `<a href="${esc(p.stats)}" target="_blank" rel="noopener">${L("📊 موقع الإحصائيات ↖","📊 Stats website ↗")}</a>`, p.demo && `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${L("العرض ↖","Demo ↗")}</a>`, p.code && `<a href="${esc(p.code)}" target="_blank" rel="noopener">${L("الكود ↖","Code ↗")}</a>`].filter(Boolean).join("");
   qm.innerHTML = `
     <div class="qbox cut" dir="${LANG === "en" ? "ltr" : "rtl"}" lang="${LANG}">
       <div class="qhead"><span class="px">${L("طويق · مهمة","TUWAIQ · QUEST")} ${String(i + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}</span>
