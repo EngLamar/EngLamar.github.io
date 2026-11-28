@@ -952,6 +952,7 @@ body::after{background:repeating-linear-gradient(0deg,rgba(11,59,36,.035) 0 1px,
 .pad-beam{background:linear-gradient(0deg,rgba(108,194,27,.3),transparent)}
 /* character on a light page */
 .char .ly{filter:drop-shadow(0 4px 6px rgba(11,59,36,.18))}
+.xp{background:rgba(21,154,80,.12)}
 /* the video player stays dark */
 .vbox{background:#0B1A12}
 </style>
@@ -1045,7 +1046,7 @@ body::after{background:repeating-linear-gradient(0deg,rgba(11,59,36,.035) 0 1px,
         <p data-en="I moved to Riyadh for Tuwaiq Academy's Emerging Technologies &amp; Virtual Worlds Bootcamp, where I build AR and VR games.">انتقلت للرياض عشان معسكر التقنيات الناشئة والعوالم الافتراضية في أكاديمية طويق، وهناك أبني ألعاب AR و VR.</p>
       </div>
     </div>
-    <p class="ksa"><span aria-hidden="true">🇸🇦</span> <span data-en="From the Kingdom of Saudi Arabia">من المملكة العربية السعودية</span></p>
+    <p class="ksa"><span aria-hidden="true">💚</span> <span data-en="From the Kingdom of Saudi Arabia">من المملكة العربية السعودية</span></p>
   </section>
 
   <section id="story">
@@ -2005,7 +2006,7 @@ $("langBtn").onclick = () => { LANG = LANG === "en" ? "ar" : "en"; try { localSt
   const app = $("app"), b = $("buddy"), prop = $("buddyProp"), home = $("meHome"), pad = $("mePad");
   if (!b || !home || !pad) return;
   const RATIO = 540 / 300;
-  const ACTS = { origin:"🇸🇦", story:"⚡", aqua:"🫧", ted:"🎤", ramlah:"🤖", projects:"🥽", achievements:"🏆", hobbies:"📸" };
+  const ACTS = { origin:"💚", story:"⚡", aqua:"🫧", ted:"🎤", ramlah:"🤖", projects:"🥽", achievements:"🏆", hobbies:"📸" };
   const POSES = { origin:"salute", story:"zap", aqua:"swim", ted:"sing", ramlah:"wave", projects:"vr", achievements:"cheer", hobbies:"snap", contact:"wave" };
   let state = "home", t;
   const dock = () => { const w = innerWidth < 620 ? 62 : 86, m = innerWidth < 620 ? 10 : 18;
